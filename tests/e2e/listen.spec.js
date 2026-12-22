@@ -100,10 +100,14 @@ test.describe( 'Listen to this post', () => {
 		const origin = new URL( baseURL ).origin;
 		const foreign = [];
 		const runtime = [];
+		// The theme may load an avatar from Gravatar with the page: count only what Listen causes.
+		let listening = false;
 		await page.route( '**/*', ( route ) => {
 			const url = route.request().url();
 			if ( ! url.startsWith( 'data:' ) && ! url.startsWith( 'blob:' ) && new URL( url ).origin !== origin ) {
-				foreign.push( url );
+				if ( listening ) {
+					foreign.push( url );
+				}
 				return route.abort();
 			}
 			if ( url.includes( '/build/sanotts/' ) || url.includes( '/voices/heartnano-dsp/' ) ) {
@@ -118,6 +122,8 @@ test.describe( 'Listen to this post', () => {
 		const button = page.locator( '.lttp-toggle' );
 		await expect( button ).toHaveText( 'Listen to this post' );
 		await expect( page.locator( '.lttp-progress' ) ).toBeHidden();
+		await page.waitForLoadState( 'networkidle' );
+		listening = true;
 		await button.click();
 		await expect( button ).toHaveText( 'Pause' );
 		await expect( page.locator( '.lttp-status' ) ).toHaveText( 'Loading voice…' );
@@ -131,7 +137,7 @@ test.describe( 'Listen to this post', () => {
 		await expect( page.locator( '.lttp-progress' ) ).toHaveJSProperty( 'value', 0 );
 		expect( await page.evaluate( () => window.__lttpMaxProgress ) ).toBe( 1 );
 
-		// The runtime and the voice came from this site, and nothing went anywhere else.
+		// The runtime and the voice came from this site, and Listen sent nothing anywhere else.
 		expect( runtime.some( ( url ) => url.endsWith( '/build/sanotts/heartnano_dsp.js' ) ) ).toBe( true );
 		expect( runtime.some( ( url ) => url.endsWith( '/voices/heartnano-dsp/dsp_decoder_f32.data' ) ) ).toBe( true );
 		expect( foreign ).toEqual( [] );
