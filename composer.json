@@ -1,0 +1,19 @@
+{
+	"name": "rtio/listen-to-this-post",
+	"description": "Speaks WordPress posts in the reader's browser with sanoTTS.",
+	"license": "GPL-3.0-or-later",
+	"type": "wordpress-plugin",
+	"require": {
+		"php": ">=7.4"
+	},
+	"require-dev": {
+		"yoast/phpunit-polyfills": "^2.0",
+		"phpunit/phpunit": "^9.6"
+	},
+	"config": {
+		"allow-plugins": {},
+		"platform": {
+			"php": "7.4.33"
+		}
+	}
+}

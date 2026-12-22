@@ -1,0 +1,900 @@
+{
+  "generatedAt": "2026-12-22T16:55:02.616Z",
+  "browser": "Chromium 161.0.8219.4",
+  "externalRequests": [],
+  "distTotalBytes": 15946981,
+  "distFileCount": 18,
+  "distUnionNeededBytes": 15893292,
+  "distUnionNeeded": [
+    "index.js",
+    "piper_front.js",
+    "nano_piper_voice.js",
+    "nano_front.js",
+    "nano_dsp.js",
+    "snt_g2p.js",
+    "snt_voice.js",
+    "snt_g2p.data",
+    "snt_g2p.wasm",
+    "snt_voice.wasm",
+    "snt_nano_heartnano.js",
+    "snt_nano_heartnano.wasm",
+    "trellis_frontend.js",
+    "snt_g2p_piper18.js",
+    "snt_g2p_piper18.data",
+    "snt_g2p_piper18.wasm"
+  ],
+  "distSizes": {
+    "index.js": 28045,
+    "nano_dsp.js": 46038,
+    "nano_front.js": 13602,
+    "nano_piper_voice.js": 6673,
+    "piper_front.js": 2486,
+    "snt_g2p.data": 3266545,
+    "snt_g2p.js": 72608,
+    "snt_g2p.wasm": 346363,
+    "snt_g2p_piper18.data": 11552661,
+    "snt_g2p_piper18.js": 93474,
+    "snt_g2p_piper18.wasm": 332072,
+    "snt_nano_heart.js": 11137,
+    "snt_nano_heart.wasm": 42552,
+    "snt_nano_heartnano.js": 11157,
+    "snt_nano_heartnano.wasm": 50349,
+    "snt_voice.js": 10406,
+    "snt_voice.wasm": 40787,
+    "trellis_frontend.js": 20026
+  },
+  "rows": [
+    {
+      "voice": "heartnano",
+      "language": "en",
+      "text": "The quick brown fox jumps over the lazy dog, and then it stops to rest near the quiet river bank at dusk.",
+      "error": null,
+      "loadMs": 93.40000000037253,
+      "voiceMs": 13.699999999254942,
+      "maxGapMs": 65.20000000111759,
+      "synthMs": 74.09999999962747,
+      "synthElapsedMs": 59.29999999888241,
+      "firstAudioMs": 194,
+      "longestLongTaskMs": 62,
+      "warmSynthMs": 58.90000000037253,
+      "warmMaxGapMs": 58.90000000037253,
+      "longestLongTaskColdMs": 62,
+      "warmLongestLongTaskMs": 59,
+      "sampleRate": 24000,
+      "audioSeconds": 6.474666666666667,
+      "files": [
+        {
+          "name": "dist/index.js",
+          "transferBytes": 9428,
+          "encodedBytes": 9128,
+          "decodedBytes": 28045,
+          "g2p": false
+        },
+        {
+          "name": "dist/piper_front.js",
+          "transferBytes": 1439,
+          "encodedBytes": 1139,
+          "decodedBytes": 2486,
+          "g2p": true
+        },
+        {
+          "name": "dist/nano_piper_voice.js",
+          "transferBytes": 2842,
+          "encodedBytes": 2542,
+          "decodedBytes": 6673,
+          "g2p": false
+        },
+        {
+          "name": "dist/nano_front.js",
+          "transferBytes": 4784,
+          "encodedBytes": 4484,
+          "decodedBytes": 13602,
+          "g2p": false
+        },
+        {
+          "name": "dist/nano_dsp.js",
+          "transferBytes": 15002,
+          "encodedBytes": 14702,
+          "decodedBytes": 46038,
+          "g2p": false
+        },
+        {
+          "name": "dist/snt_g2p.js",
+          "transferBytes": 20513,
+          "encodedBytes": 20213,
+          "decodedBytes": 72608,
+          "g2p": true
+        },
+        {
+          "name": "dist/snt_voice.js",
+          "transferBytes": 3895,
+          "encodedBytes": 3595,
+          "decodedBytes": 10406,
+          "g2p": false
+        },
+        {
+          "name": "dist/snt_g2p.data",
+          "transferBytes": 1443000,
+          "encodedBytes": 1442700,
+          "decodedBytes": 3266545,
+          "g2p": true
+        },
+        {
+          "name": "dist/snt_g2p.wasm",
+          "transferBytes": 132494,
+          "encodedBytes": 132194,
+          "decodedBytes": 346363,
+          "g2p": true
+        },
+        {
+          "name": "dist/snt_voice.wasm",
+          "transferBytes": 14852,
+          "encodedBytes": 14552,
+          "decodedBytes": 40787,
+          "g2p": false
+        },
+        {
+          "name": "voices/heartnano/meta.json",
+          "transferBytes": 778,
+          "encodedBytes": 478,
+          "decodedBytes": 769,
+          "g2p": false
+        },
+        {
+          "name": "voices/heartnano/front_q8.bin",
+          "transferBytes": 99415,
+          "encodedBytes": 99115,
+          "decodedBytes": 109296,
+          "g2p": false
+        },
+        {
+          "name": "voices/heartnano/model_q8.bin",
+          "transferBytes": 220640,
+          "encodedBytes": 220340,
+          "decodedBytes": 235936,
+          "g2p": false
+        },
+        {
+          "name": "dist/snt_nano_heartnano.js",
+          "transferBytes": 4057,
+          "encodedBytes": 3757,
+          "decodedBytes": 11157,
+          "g2p": false
+        },
+        {
+          "name": "dist/snt_nano_heartnano.wasm",
+          "transferBytes": 23204,
+          "encodedBytes": 22904,
+          "decodedBytes": 50349,
+          "g2p": false
+        },
+        {
+          "name": "dist/trellis_frontend.js",
+          "transferBytes": 6920,
+          "encodedBytes": 6620,
+          "decodedBytes": 20026,
+          "g2p": true
+        }
+      ],
+      "g2pFiles": [
+        {
+          "name": "dist/piper_front.js",
+          "encodedBytes": 1139,
+          "decodedBytes": 2486
+        },
+        {
+          "name": "dist/snt_g2p.js",
+          "encodedBytes": 20213,
+          "decodedBytes": 72608
+        },
+        {
+          "name": "dist/snt_g2p.data",
+          "encodedBytes": 1442700,
+          "decodedBytes": 3266545
+        },
+        {
+          "name": "dist/snt_g2p.wasm",
+          "encodedBytes": 132194,
+          "decodedBytes": 346363
+        },
+        {
+          "name": "dist/trellis_frontend.js",
+          "encodedBytes": 6620,
+          "decodedBytes": 20026
+        }
+      ],
+      "transferBytes": 2003263,
+      "encodedBytes": 1998463,
+      "decodedBytes": 4261086,
+      "consoleErrors": [],
+      "serverSentGzipBytes": 2002760,
+      "serverNotFound": [],
+      "distNeeded": [
+        "index.js",
+        "piper_front.js",
+        "nano_piper_voice.js",
+        "nano_front.js",
+        "nano_dsp.js",
+        "snt_g2p.js",
+        "snt_voice.js",
+        "snt_g2p.data",
+        "snt_g2p.wasm",
+        "snt_voice.wasm",
+        "snt_nano_heartnano.js",
+        "snt_nano_heartnano.wasm",
+        "trellis_frontend.js"
+      ],
+      "distNeededBytes": 3915085
+    },
+    {
+      "voice": "amy-nano",
+      "language": "en",
+      "text": "The quick brown fox jumps over the lazy dog, and then it stops to rest near the quiet river bank at dusk.",
+      "error": null,
+      "loadMs": 91.09999999962747,
+      "voiceMs": 322.19999999925494,
+      "maxGapMs": 158.7000000011176,
+      "synthMs": 158.60000000149012,
+      "synthElapsedMs": 158.5,
+      "firstAudioMs": 584.4000000003725,
+      "longestLongTaskMs": 167,
+      "warmSynthMs": 142.2000000011176,
+      "warmMaxGapMs": 142.30000000074506,
+      "longestLongTaskColdMs": 167,
+      "warmLongestLongTaskMs": 142,
+      "sampleRate": 24000,
+      "audioSeconds": 6.912,
+      "files": [
+        {
+          "name": "dist/index.js",
+          "transferBytes": 9428,
+          "encodedBytes": 9128,
+          "decodedBytes": 28045,
+          "g2p": false
+        },
+        {
+          "name": "dist/piper_front.js",
+          "transferBytes": 1439,
+          "encodedBytes": 1139,
+          "decodedBytes": 2486,
+          "g2p": true
+        },
+        {
+          "name": "dist/nano_piper_voice.js",
+          "transferBytes": 2842,
+          "encodedBytes": 2542,
+          "decodedBytes": 6673,
+          "g2p": false
+        },
+        {
+          "name": "dist/nano_front.js",
+          "transferBytes": 4784,
+          "encodedBytes": 4484,
+          "decodedBytes": 13602,
+          "g2p": false
+        },
+        {
+          "name": "dist/nano_dsp.js",
+          "transferBytes": 15002,
+          "encodedBytes": 14702,
+          "decodedBytes": 46038,
+          "g2p": false
+        },
+        {
+          "name": "dist/snt_g2p.js",
+          "transferBytes": 20513,
+          "encodedBytes": 20213,
+          "decodedBytes": 72608,
+          "g2p": true
+        },
+        {
+          "name": "dist/snt_voice.js",
+          "transferBytes": 3895,
+          "encodedBytes": 3595,
+          "decodedBytes": 10406,
+          "g2p": false
+        },
+        {
+          "name": "dist/snt_g2p.data",
+          "transferBytes": 1443000,
+          "encodedBytes": 1442700,
+          "decodedBytes": 3266545,
+          "g2p": true
+        },
+        {
+          "name": "dist/snt_g2p.wasm",
+          "transferBytes": 132494,
+          "encodedBytes": 132194,
+          "decodedBytes": 346363,
+          "g2p": true
+        },
+        {
+          "name": "dist/snt_voice.wasm",
+          "transferBytes": 14852,
+          "encodedBytes": 14552,
+          "decodedBytes": 40787,
+          "g2p": false
+        },
+        {
+          "name": "voices/amy-nano/meta.json",
+          "transferBytes": 762,
+          "encodedBytes": 462,
+          "decodedBytes": 791,
+          "g2p": false
+        },
+        {
+          "name": "dist/snt_g2p_piper18.js",
+          "transferBytes": 24349,
+          "encodedBytes": 24049,
+          "decodedBytes": 93474,
+          "g2p": true
+        },
+        {
+          "name": "dist/snt_g2p_piper18.data",
+          "transferBytes": 6469053,
+          "encodedBytes": 6468753,
+          "decodedBytes": 11552661,
+          "g2p": true
+        },
+        {
+          "name": "dist/snt_g2p_piper18.wasm",
+          "transferBytes": 133242,
+          "encodedBytes": 132942,
+          "decodedBytes": 332072,
+          "g2p": true
+        },
+        {
+          "name": "voices/amy-nano/nano_q8_meta.h",
+          "transferBytes": 1825,
+          "encodedBytes": 1525,
+          "decodedBytes": 6374,
+          "g2p": false
+        },
+        {
+          "name": "voices/amy-nano/front_q8.bin",
+          "transferBytes": 92878,
+          "encodedBytes": 92578,
+          "decodedBytes": 99216,
+          "g2p": false
+        },
+        {
+          "name": "voices/amy-nano/piper-phoneme-config.json",
+          "transferBytes": 1259,
+          "encodedBytes": 959,
+          "decodedBytes": 3908,
+          "g2p": true
+        },
+        {
+          "name": "voices/amy-nano/dsp_decoder.npz",
+          "transferBytes": 89905,
+          "encodedBytes": 89605,
+          "decodedBytes": 104164,
+          "g2p": false
+        }
+      ],
+      "g2pFiles": [
+        {
+          "name": "dist/piper_front.js",
+          "encodedBytes": 1139,
+          "decodedBytes": 2486
+        },
+        {
+          "name": "dist/snt_g2p.js",
+          "encodedBytes": 20213,
+          "decodedBytes": 72608
+        },
+        {
+          "name": "dist/snt_g2p.data",
+          "encodedBytes": 1442700,
+          "decodedBytes": 3266545
+        },
+        {
+          "name": "dist/snt_g2p.wasm",
+          "encodedBytes": 132194,
+          "decodedBytes": 346363
+        },
+        {
+          "name": "dist/snt_g2p_piper18.js",
+          "encodedBytes": 24049,
+          "decodedBytes": 93474
+        },
+        {
+          "name": "dist/snt_g2p_piper18.data",
+          "encodedBytes": 6468753,
+          "decodedBytes": 11552661
+        },
+        {
+          "name": "dist/snt_g2p_piper18.wasm",
+          "encodedBytes": 132942,
+          "decodedBytes": 332072
+        },
+        {
+          "name": "voices/amy-nano/piper-phoneme-config.json",
+          "encodedBytes": 959,
+          "decodedBytes": 3908
+        }
+      ],
+      "transferBytes": 8461522,
+      "encodedBytes": 8456122,
+      "decodedBytes": 16026213,
+      "consoleErrors": [],
+      "serverSentGzipBytes": 8460419,
+      "serverNotFound": [],
+      "distNeeded": [
+        "index.js",
+        "piper_front.js",
+        "nano_piper_voice.js",
+        "nano_front.js",
+        "nano_dsp.js",
+        "snt_g2p.js",
+        "snt_voice.js",
+        "snt_g2p.data",
+        "snt_g2p.wasm",
+        "snt_voice.wasm",
+        "snt_g2p_piper18.js",
+        "snt_g2p_piper18.data",
+        "snt_g2p_piper18.wasm"
+      ],
+      "distNeededBytes": 15811760
+    },
+    {
+      "voice": "amy",
+      "language": "en",
+      "text": "The quick brown fox jumps over the lazy dog, and then it stops to rest near the quiet river bank at dusk.",
+      "error": null,
+      "loadMs": 96.20000000111759,
+      "voiceMs": 88.89999999850988,
+      "maxGapMs": 5543.700000001118,
+      "synthMs": 5543.700000001118,
+      "synthElapsedMs": 5540.200000001118,
+      "firstAudioMs": 5736.5,
+      "longestLongTaskMs": 5543,
+      "warmSynthMs": 2498.2999999988824,
+      "warmMaxGapMs": 2498.2999999988824,
+      "longestLongTaskColdMs": 5543,
+      "warmLongestLongTaskMs": 2498,
+      "sampleRate": 22050,
+      "audioSeconds": 6.965986394557823,
+      "files": [
+        {
+          "name": "dist/index.js",
+          "transferBytes": 9428,
+          "encodedBytes": 9128,
+          "decodedBytes": 28045,
+          "g2p": false
+        },
+        {
+          "name": "dist/piper_front.js",
+          "transferBytes": 1439,
+          "encodedBytes": 1139,
+          "decodedBytes": 2486,
+          "g2p": true
+        },
+        {
+          "name": "dist/nano_piper_voice.js",
+          "transferBytes": 2842,
+          "encodedBytes": 2542,
+          "decodedBytes": 6673,
+          "g2p": false
+        },
+        {
+          "name": "dist/nano_front.js",
+          "transferBytes": 4784,
+          "encodedBytes": 4484,
+          "decodedBytes": 13602,
+          "g2p": false
+        },
+        {
+          "name": "dist/nano_dsp.js",
+          "transferBytes": 15002,
+          "encodedBytes": 14702,
+          "decodedBytes": 46038,
+          "g2p": false
+        },
+        {
+          "name": "dist/snt_voice.js",
+          "transferBytes": 3895,
+          "encodedBytes": 3595,
+          "decodedBytes": 10406,
+          "g2p": false
+        },
+        {
+          "name": "dist/snt_g2p.js",
+          "transferBytes": 20513,
+          "encodedBytes": 20213,
+          "decodedBytes": 72608,
+          "g2p": true
+        },
+        {
+          "name": "dist/snt_g2p.data",
+          "transferBytes": 1443000,
+          "encodedBytes": 1442700,
+          "decodedBytes": 3266545,
+          "g2p": true
+        },
+        {
+          "name": "dist/snt_g2p.wasm",
+          "transferBytes": 132494,
+          "encodedBytes": 132194,
+          "decodedBytes": 346363,
+          "g2p": true
+        },
+        {
+          "name": "dist/snt_voice.wasm",
+          "transferBytes": 14852,
+          "encodedBytes": 14552,
+          "decodedBytes": 40787,
+          "g2p": false
+        },
+        {
+          "name": "voices/amy/meta.json",
+          "transferBytes": 665,
+          "encodedBytes": 365,
+          "decodedBytes": 785,
+          "g2p": false
+        },
+        {
+          "name": "voices/amy/front_f32.bin",
+          "transferBytes": 1687044,
+          "encodedBytes": 1686744,
+          "decodedBytes": 1816420,
+          "g2p": false
+        },
+        {
+          "name": "voices/amy/dec_f32.bin",
+          "transferBytes": 3722008,
+          "encodedBytes": 3721708,
+          "decodedBytes": 4001700,
+          "g2p": false
+        }
+      ],
+      "g2pFiles": [
+        {
+          "name": "dist/piper_front.js",
+          "encodedBytes": 1139,
+          "decodedBytes": 2486
+        },
+        {
+          "name": "dist/snt_g2p.js",
+          "encodedBytes": 20213,
+          "decodedBytes": 72608
+        },
+        {
+          "name": "dist/snt_g2p.data",
+          "encodedBytes": 1442700,
+          "decodedBytes": 3266545
+        },
+        {
+          "name": "dist/snt_g2p.wasm",
+          "encodedBytes": 132194,
+          "decodedBytes": 346363
+        }
+      ],
+      "transferBytes": 7057966,
+      "encodedBytes": 7054066,
+      "decodedBytes": 9652458,
+      "consoleErrors": [],
+      "serverSentGzipBytes": 7058363,
+      "serverNotFound": [],
+      "distNeeded": [
+        "index.js",
+        "piper_front.js",
+        "nano_piper_voice.js",
+        "nano_front.js",
+        "nano_dsp.js",
+        "snt_voice.js",
+        "snt_g2p.js",
+        "snt_g2p.data",
+        "snt_g2p.wasm",
+        "snt_voice.wasm"
+      ],
+      "distNeededBytes": 3833553
+    },
+    {
+      "voice": "portuguese",
+      "language": "pt-BR",
+      "text": "A rápida raposa marrom pula sobre o cão preguiçoso, e depois descansa perto da margem tranquila do rio ao anoitecer.",
+      "error": null,
+      "loadMs": 125.89999999850988,
+      "voiceMs": 72.5,
+      "maxGapMs": 3975.0999999996275,
+      "synthMs": 3975,
+      "synthElapsedMs": 3971.300000000745,
+      "firstAudioMs": 4185.300000000745,
+      "longestLongTaskMs": 3992,
+      "warmSynthMs": 1833.7000000011176,
+      "warmMaxGapMs": 1833.7000000011176,
+      "longestLongTaskColdMs": 3992,
+      "warmLongestLongTaskMs": 1833,
+      "sampleRate": 22050,
+      "audioSeconds": 6.896326530612245,
+      "files": [
+        {
+          "name": "dist/index.js",
+          "transferBytes": 9428,
+          "encodedBytes": 9128,
+          "decodedBytes": 28045,
+          "g2p": false
+        },
+        {
+          "name": "dist/piper_front.js",
+          "transferBytes": 1439,
+          "encodedBytes": 1139,
+          "decodedBytes": 2486,
+          "g2p": true
+        },
+        {
+          "name": "dist/nano_piper_voice.js",
+          "transferBytes": 2842,
+          "encodedBytes": 2542,
+          "decodedBytes": 6673,
+          "g2p": false
+        },
+        {
+          "name": "dist/nano_front.js",
+          "transferBytes": 4784,
+          "encodedBytes": 4484,
+          "decodedBytes": 13602,
+          "g2p": false
+        },
+        {
+          "name": "dist/nano_dsp.js",
+          "transferBytes": 15002,
+          "encodedBytes": 14702,
+          "decodedBytes": 46038,
+          "g2p": false
+        },
+        {
+          "name": "dist/snt_voice.js",
+          "transferBytes": 3895,
+          "encodedBytes": 3595,
+          "decodedBytes": 10406,
+          "g2p": false
+        },
+        {
+          "name": "dist/snt_g2p.js",
+          "transferBytes": 20513,
+          "encodedBytes": 20213,
+          "decodedBytes": 72608,
+          "g2p": true
+        },
+        {
+          "name": "dist/snt_g2p.data",
+          "transferBytes": 1443000,
+          "encodedBytes": 1442700,
+          "decodedBytes": 3266545,
+          "g2p": true
+        },
+        {
+          "name": "dist/snt_g2p.wasm",
+          "transferBytes": 132494,
+          "encodedBytes": 132194,
+          "decodedBytes": 346363,
+          "g2p": true
+        },
+        {
+          "name": "dist/snt_voice.wasm",
+          "transferBytes": 14852,
+          "encodedBytes": 14552,
+          "decodedBytes": 40787,
+          "g2p": false
+        },
+        {
+          "name": "voices/portuguese/meta.json",
+          "transferBytes": 939,
+          "encodedBytes": 639,
+          "decodedBytes": 1278,
+          "g2p": false
+        },
+        {
+          "name": "voices/portuguese/front_f16.bin",
+          "transferBytes": 1544372,
+          "encodedBytes": 1544072,
+          "decodedBytes": 1669774,
+          "g2p": false
+        },
+        {
+          "name": "voices/portuguese/dec_f16.bin",
+          "transferBytes": 1360267,
+          "encodedBytes": 1359967,
+          "decodedBytes": 1461858,
+          "g2p": false
+        }
+      ],
+      "g2pFiles": [
+        {
+          "name": "dist/piper_front.js",
+          "encodedBytes": 1139,
+          "decodedBytes": 2486
+        },
+        {
+          "name": "dist/snt_g2p.js",
+          "encodedBytes": 20213,
+          "decodedBytes": 72608
+        },
+        {
+          "name": "dist/snt_g2p.data",
+          "encodedBytes": 1442700,
+          "decodedBytes": 3266545
+        },
+        {
+          "name": "dist/snt_g2p.wasm",
+          "encodedBytes": 132194,
+          "decodedBytes": 346363
+        }
+      ],
+      "transferBytes": 4553827,
+      "encodedBytes": 4549927,
+      "decodedBytes": 6966463,
+      "consoleErrors": [],
+      "serverSentGzipBytes": 4554224,
+      "serverNotFound": [],
+      "distNeeded": [
+        "index.js",
+        "piper_front.js",
+        "nano_piper_voice.js",
+        "nano_front.js",
+        "nano_dsp.js",
+        "snt_voice.js",
+        "snt_g2p.js",
+        "snt_g2p.data",
+        "snt_g2p.wasm",
+        "snt_voice.wasm"
+      ],
+      "distNeededBytes": 3833553
+    },
+    {
+      "voice": "portuguese-tiny",
+      "language": "pt-BR",
+      "text": "A rápida raposa marrom pula sobre o cão preguiçoso, e depois descansa perto da margem tranquila do rio ao anoitecer.",
+      "error": null,
+      "loadMs": 109.60000000149012,
+      "voiceMs": 27.59999999962747,
+      "maxGapMs": 1540.699999999255,
+      "synthMs": 1540.5999999996275,
+      "synthElapsedMs": 1537.4000000003725,
+      "firstAudioMs": 1694.0999999996275,
+      "longestLongTaskMs": 1548,
+      "warmSynthMs": 693.1999999992549,
+      "warmMaxGapMs": 693.1999999992549,
+      "longestLongTaskColdMs": 1548,
+      "warmLongestLongTaskMs": 693,
+      "sampleRate": 22050,
+      "audioSeconds": 6.9543764172335605,
+      "files": [
+        {
+          "name": "dist/index.js",
+          "transferBytes": 9428,
+          "encodedBytes": 9128,
+          "decodedBytes": 28045,
+          "g2p": false
+        },
+        {
+          "name": "dist/piper_front.js",
+          "transferBytes": 1439,
+          "encodedBytes": 1139,
+          "decodedBytes": 2486,
+          "g2p": true
+        },
+        {
+          "name": "dist/nano_piper_voice.js",
+          "transferBytes": 2842,
+          "encodedBytes": 2542,
+          "decodedBytes": 6673,
+          "g2p": false
+        },
+        {
+          "name": "dist/nano_front.js",
+          "transferBytes": 4784,
+          "encodedBytes": 4484,
+          "decodedBytes": 13602,
+          "g2p": false
+        },
+        {
+          "name": "dist/nano_dsp.js",
+          "transferBytes": 15002,
+          "encodedBytes": 14702,
+          "decodedBytes": 46038,
+          "g2p": false
+        },
+        {
+          "name": "dist/snt_g2p.js",
+          "transferBytes": 20513,
+          "encodedBytes": 20213,
+          "decodedBytes": 72608,
+          "g2p": true
+        },
+        {
+          "name": "dist/snt_voice.js",
+          "transferBytes": 3895,
+          "encodedBytes": 3595,
+          "decodedBytes": 10406,
+          "g2p": false
+        },
+        {
+          "name": "dist/snt_g2p.data",
+          "transferBytes": 1443000,
+          "encodedBytes": 1442700,
+          "decodedBytes": 3266545,
+          "g2p": true
+        },
+        {
+          "name": "dist/snt_g2p.wasm",
+          "transferBytes": 132494,
+          "encodedBytes": 132194,
+          "decodedBytes": 346363,
+          "g2p": true
+        },
+        {
+          "name": "dist/snt_voice.wasm",
+          "transferBytes": 14852,
+          "encodedBytes": 14552,
+          "decodedBytes": 40787,
+          "g2p": false
+        },
+        {
+          "name": "voices/portuguese-tiny/meta.json",
+          "transferBytes": 939,
+          "encodedBytes": 639,
+          "decodedBytes": 1280,
+          "g2p": false
+        },
+        {
+          "name": "voices/portuguese-tiny/front_f16.bin",
+          "transferBytes": 365302,
+          "encodedBytes": 365002,
+          "decodedBytes": 393796,
+          "g2p": false
+        },
+        {
+          "name": "voices/portuguese-tiny/dec_f16.bin",
+          "transferBytes": 587665,
+          "encodedBytes": 587365,
+          "decodedBytes": 630370,
+          "g2p": false
+        }
+      ],
+      "g2pFiles": [
+        {
+          "name": "dist/piper_front.js",
+          "encodedBytes": 1139,
+          "decodedBytes": 2486
+        },
+        {
+          "name": "dist/snt_g2p.js",
+          "encodedBytes": 20213,
+          "decodedBytes": 72608
+        },
+        {
+          "name": "dist/snt_g2p.data",
+          "encodedBytes": 1442700,
+          "decodedBytes": 3266545
+        },
+        {
+          "name": "dist/snt_g2p.wasm",
+          "encodedBytes": 132194,
+          "decodedBytes": 346363
+        }
+      ],
+      "transferBytes": 2602155,
+      "encodedBytes": 2598255,
+      "decodedBytes": 4858999,
+      "consoleErrors": [],
+      "serverSentGzipBytes": 2602552,
+      "serverNotFound": [],
+      "distNeeded": [
+        "index.js",
+        "piper_front.js",
+        "nano_piper_voice.js",
+        "nano_front.js",
+        "nano_dsp.js",
+        "snt_g2p.js",
+        "snt_voice.js",
+        "snt_g2p.data",
+        "snt_g2p.wasm",
+        "snt_voice.wasm"
+      ],
+      "distNeededBytes": 3833553
+    }
+  ]
+}
