@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voice measuring page</title>
+  <style>
+    body { font: 15px/1.4 system-ui, sans-serif; margin: 2rem; max-width: 70rem; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: .4rem .6rem; text-align: left; vertical-align: top; }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .error { color: #b00020; white-space: pre-wrap; font-size: 12px; }
+    p.note { color: #555; max-width: 60rem; }
+  </style>
+</head>
+<body>
+  <h1>Voice measuring page</h1>
+  <p class="note">
+    Loads each voice from <code>./assets/</code> on this host only and synthesizes one sentence.
+    Numbers are cold only for the first voice you measure after a page load, and only if the
+    browser cache is empty. For clean numbers run <code>node spike/run.mjs</code>, which uses a fresh
+    browser context per voice.
+  </p>
+  <p><button id="all" type="button">Measure all five</button></p>
+  <table>
+    <thead>
+      <tr>
+        <th>Voice</th><th>Language</th><th>Status</th>
+        <th>Transferred</th><th>Decoded</th><th>First audio</th><th>Longest block</th><th>Audio</th><th>Player</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <script type="module">
+    import { VOICES, measureVoice } from './measure.js';
+
+    const kb = (n) => (n / 1024).toFixed(0) + ' KB';
+    const ms = (n) => Math.round(n) + ' ms';
+    const rows = document.getElementById('rows');
+    const cells = {};
+
+    for (const key of Object.keys(VOICES)) {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td></td><td></td><td class="status">not run</td>
+        <td class="num t"></td><td class="num d"></td><td class="num f"></td><td class="num b"></td><td class="num a"></td>
+        <td><button type="button">Measure</button> <audio controls preload="none"></audio></td>`;
+      tr.children[0].textContent = key;
+      tr.children[1].textContent = VOICES[key].language;
+      rows.appendChild(tr);
+      cells[key] = tr;
+      tr.querySelector('button').addEventListener('click', () => run(key));
+    }
+
+    async function run(key) {
+      const tr = cells[key];
+      const status = tr.querySelector('.status');
+      status.textContent = 'running';
+      const row = await measureVoice(key);
+      if (row.error) {
+        status.textContent = '';
+        const pre = document.createElement('div');
+        pre.className = 'error';
+        pre.textContent = row.error;
+        status.appendChild(pre);
+        return row;
+      }
+      status.textContent = 'done';
+      tr.querySelector('.t').textContent = kb(row.transferBytes);
+      tr.querySelector('.d').textContent = kb(row.decodedBytes);
+      tr.querySelector('.f').textContent = ms(row.firstAudioMs);
+      tr.querySelector('.b').textContent = ms(Math.max(row.longestLongTaskMs, row.maxGapMs));
+      tr.querySelector('.a').textContent = row.audioSeconds.toFixed(1) + ' s';
+      const bytes = Uint8Array.from(atob(row.wavBase64), (c) => c.charCodeAt(0));
+      tr.querySelector('audio').src = URL.createObjectURL(new Blob([bytes], { type: 'audio/wav' }));
+      return row;
+    }
+
+    document.getElementById('all').addEventListener('click', async () => {
+      for (const key of Object.keys(VOICES)) await run(key);
+    });
+
+    window.measureVoice = run;
+    window.__ready = true;
+  </script>
+</body>
+</html>
