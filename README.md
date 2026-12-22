@@ -16,7 +16,7 @@ On a block theme, the plugin places the button above the post content. Settings,
 
 ## Requirements
 
-WordPress 6.6 or later, PHP 7.4 or later.
+WordPress 6.7 or later, PHP 7.4 or later.
 
 ## Install from a zip
 

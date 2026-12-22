@@ -75,25 +75,38 @@ class BlockTest extends WP_UnitTestCase {
 		// The label changes between Listen, Pause and Resume; a pressed state would repeat it.
 		$this->assertStringNotContainsString( 'aria-pressed', $html );
 		$this->assertMatchesRegularExpression( '/<progress class="lttp-progress" aria-label="Listening progress"/', $html );
-		$this->assertStringContainsString( 'data-endpoint="' . esc_url( rest_url( "listen-to-this-post/v1/posts/$id" ) ) . '"', $html );
-		$this->assertStringContainsString( 'data-asset-base="' . esc_url( LTTP_URL . 'build/sanotts/' ) . '"', $html );
-		$this->assertStringContainsString( 'data-voice="heartnano-dsp"', $html );
-		$this->assertStringContainsString( 'data-voice-base="' . esc_url( LTTP_URL ) . '"', $html );
+		// The markup carries no address: a forged player in post content must not be able to set one.
+		$this->assertSame( 0, preg_match( '/data-(endpoint|asset-base|voice|voice-base|nonce)=/', $html ) );
 	}
 
 	public function test_visitor_markup_has_no_nonce() {
 		wp_set_current_user( 0 );
 		$id = $this->readable_post();
 		$this->go_to( get_permalink( $id ) );
-		$this->assertStringNotContainsString( 'data-nonce', $this->render() );
+		$this->assertStringNotContainsString( 'nonce', $this->render() );
+		$this->assertArrayNotHasKey( 'nonce', \ListenToThisPost\Block::module_data( array() ) );
 	}
 
-	public function test_logged_in_markup_carries_a_rest_nonce() {
+	public function test_script_data_for_a_logged_in_reader_carries_a_rest_nonce() {
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'subscriber' ) ) );
-		$id = $this->readable_post();
-		$this->go_to( get_permalink( $id ) );
-		$this->assertSame( 1, preg_match( '/ data-nonce="([^"]+)"/', $this->render(), $match ) );
-		$this->assertNotFalse( wp_verify_nonce( $match[1], 'wp_rest' ) );
+		$data = \ListenToThisPost\Block::module_data( array() );
+		$this->assertNotFalse( wp_verify_nonce( $data['nonce'], 'wp_rest' ) );
+	}
+
+	public function test_script_data_gives_the_addresses_inside_the_plugin_and_keeps_other_data() {
+		$data = \ListenToThisPost\Block::module_data( array( 'other' => 1 ) );
+		$this->assertSame( 1, $data['other'] );
+		$this->assertSame( LTTP_URL . 'build/sanotts/', $data['assetBase'] );
+		$this->assertSame( LTTP_URL, $data['voiceBase'] );
+		$this->assertSame( 'heartnano-dsp', $data['voice'] );
+		$this->assertSame( rest_url( 'listen-to-this-post/v1/posts/' ), $data['restBase'] );
+	}
+
+	public function test_script_data_is_hooked_to_the_id_the_player_script_reads() {
+		// blocks/player/view.js reads the element "wp-script-module-data-" plus this id.
+		$id = 'listen-to-this-post-player-view-script-module';
+		$this->assertContains( $id, WP_Block_Type_Registry::get_instance()->get_registered( self::BLOCK )->view_script_module_ids );
+		$this->assertSame( 'heartnano-dsp', apply_filters( 'script_module_data_' . $id, array() )['voice'] );
 	}
 
 	private function use_locale( string $locale ): void {
@@ -144,7 +157,7 @@ class BlockTest extends WP_UnitTestCase {
 		$id = $this->readable_post( array( 'post_content' => '<!-- wp:paragraph --><p>A rápida raposa marrom pula sobre o cão preguiçoso.</p><!-- /wp:paragraph -->' ) );
 		$this->go_to( get_permalink( $id ) );
 		$this->assertSame( 'en_US', get_locale() );
-		$this->assertStringContainsString( 'data-voice="heartnano-dsp"', $this->render() );
+		$this->assertStringContainsString( 'data-post-id', $this->render() );
 	}
 
 	public function test_user_locale_does_not_pick_the_voice() {
@@ -156,7 +169,7 @@ class BlockTest extends WP_UnitTestCase {
 				return 'pt_BR';
 			}
 		);
-		$this->assertStringContainsString( 'data-voice="heartnano-dsp"', $this->render() );
+		$this->assertStringContainsString( 'data-post-id', $this->render() );
 	}
 
 	public function test_not_hooked_when_the_site_language_has_no_voice() {

@@ -32,7 +32,36 @@ class Block {
 	 * Register the block from the built folder.
 	 */
 	public static function register(): void {
-		register_block_type( LTTP_PATH . 'build/player' );
+		$type = register_block_type( LTTP_PATH . 'build/player' );
+		if ( $type ) {
+			foreach ( $type->view_script_module_ids as $id ) {
+				add_filter( 'script_module_data_' . $id, array( __CLASS__, 'module_data' ) );
+			}
+		}
+	}
+
+	/**
+	 * What the player's script needs from the server: where the runtime, the voice and the
+	 * endpoint are, and a nonce for a logged-in reader.
+	 *
+	 * Core prints this as JSON in a script element. The player's markup does not carry these
+	 * addresses, because an author can write markup into a post and a reader's click would then
+	 * load scripts from an address the author chose.
+	 *
+	 * @param array $data Data other code added for the module.
+	 * @return array
+	 */
+	public static function module_data( $data ): array {
+		$data              = is_array( $data ) ? $data : array();
+		$data['assetBase'] = LTTP_URL . 'build/sanotts/';
+		$data['voiceBase'] = Voices::base_url();
+		$data['voice']     = (string) Voices::for_site();
+		$data['restBase']  = rest_url( 'listen-to-this-post/v1/posts/' );
+		// Logged-in readers only, so the page visitors get, and page caches keep, does not change.
+		if ( is_user_logged_in() ) {
+			$data['nonce'] = wp_create_nonce( 'wp_rest' );
+		}
+		return $data;
 	}
 
 	/**
