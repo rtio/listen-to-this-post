@@ -27,6 +27,8 @@ require_once LTTP_PATH . 'src/Rest_Controller.php';
 require_once LTTP_PATH . 'src/Settings.php';
 require_once LTTP_PATH . 'src/Block.php';
 require_once LTTP_PATH . 'src/Voices.php';
+require_once LTTP_PATH . 'src/Language.php';
+require_once LTTP_PATH . 'src/Post_Switch.php';
 
 add_action(
 	'rest_api_init',
@@ -39,3 +41,4 @@ add_action( 'init', array( Block::class, 'register' ) );
 add_action( 'init', array( Settings::class, 'register_option' ) );
 add_filter( 'hooked_block_types', array( Block::class, 'hook' ), 10, 4 );
 Settings::init();
+Post_Switch::init();

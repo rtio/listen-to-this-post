@@ -4,6 +4,7 @@
 
 .wp-block-listen-to-this-post-player .lttp-toggle {
 	cursor: pointer;
+	font-family: inherit;
 }
 
 .wp-block-listen-to-this-post-player .lttp-progress {

@@ -2,7 +2,8 @@
 /**
  * Server markup for the player block.
  *
- * Rendered only on a single post that has something to read, on a site whose language has a voice.
+ * Rendered only on a single post that has something to read in the language of the site's voice,
+ * and that its author did not switch off.
  *
  * @package ListenToThisPost
  *
@@ -22,7 +23,7 @@ $lttp_post_id = isset( $block->context['postId'] ) ? (int) $block->context['post
 $lttp_post = ( isset( $GLOBALS['post'] ) && $GLOBALS['post'] instanceof WP_Post && $lttp_post_id === (int) $GLOBALS['post']->ID )
 	? $GLOBALS['post']
 	: ( $lttp_post_id ? get_post( $lttp_post_id ) : null );
-if ( ! $lttp_post || post_password_required( $lttp_post ) ) {
+if ( ! $lttp_post || post_password_required( $lttp_post ) || \ListenToThisPost\Post_Switch::is_hidden( $lttp_post_id ) ) {
 	return;
 }
 
@@ -43,7 +44,7 @@ if ( ! \ListenToThisPost\Block::has_readable_text( $lttp_post ) ) {
 	// Logged-in readers only, so the markup visitors get, and page caches keep, does not change.
 	if ( is_user_logged_in() ) :
 		?> data-nonce="<?php echo esc_attr( wp_create_nonce( 'wp_rest' ) ); ?>"<?php endif; ?>>
-	<button type="button" class="lttp-toggle"><?php esc_html_e( 'Listen to this post', 'listen-to-this-post' ); ?></button>
+	<button type="button" class="lttp-toggle wp-element-button"><?php esc_html_e( 'Listen to this post', 'listen-to-this-post' ); ?></button>
 	<progress class="lttp-progress" aria-label="<?php esc_attr_e( 'Listening progress', 'listen-to-this-post' ); ?>" value="0" max="1" hidden></progress>
 	<p class="lttp-status" role="status" hidden></p>
 </div>

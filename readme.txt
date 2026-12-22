@@ -68,7 +68,7 @@ No. The speech is made in the reader's browser. The plugin makes no request to a
 
 = Which languages does it speak? =
 
-English only in this release. The voice follows the site language (Settings, General). The sanoTTS Portuguese voices were measured and froze the page for 0.7 to 1.8 seconds per sentence on a recent laptop, so Portuguese waits for a faster voice. A post written in another language than the site language is read with the site-language voice.
+English only in this release. The voice follows the site language (Settings, General). The sanoTTS Portuguese voices were measured and froze the page for 0.7 to 1.8 seconds per sentence on a recent laptop, so Portuguese waits for a faster voice. A post that does not read as English gets no button; the `lttp_post_matches_voice` filter overrides that check.
 
 = Why is there no button on my site? =
 
@@ -77,6 +77,8 @@ Any of these hides it:
 * The site language is not English.
 * The page is not a single post (pages, archives and the home page get no button).
 * The post has no readable text, or it is password-protected and the reader has not entered the password.
+* The post is not written in English.
+* "Hide the Listen button on this post" is ticked in the post editor's sidebar.
 * You turned off automatic placement and have not added the block, or your theme is a classic theme, which does not support automatic placement. Add the "Listen to this post" block to the post by hand.
 * The Listen to This Post settings page shows the voice in use, or says there is no voice for the site language.
 

@@ -71,7 +71,7 @@ class BlockTest extends WP_UnitTestCase {
 		$html = $this->render();
 		$this->assertStringContainsString( 'data-post-id="' . $id . '"', $html );
 		$this->assertStringContainsString( 'Listen to this post', $html );
-		$this->assertStringContainsString( 'class="lttp-toggle"', $html );
+		$this->assertStringContainsString( 'class="lttp-toggle wp-element-button"', $html );
 		// The label changes between Listen, Pause and Resume; a pressed state would repeat it.
 		$this->assertStringNotContainsString( 'aria-pressed', $html );
 		$this->assertMatchesRegularExpression( '/<progress class="lttp-progress" aria-label="Listening progress"/', $html );
@@ -324,5 +324,31 @@ class BlockTest extends WP_UnitTestCase {
 		$this->assertTrue( is_singular( 'post' ) );
 		$this->assertStringContainsString( 'data-post-id', $this->render() );
 		$this->assertSame( '', get_post_meta( $id, '_lttp_readable', true ) );
+	}
+
+	public function test_a_post_in_another_language_renders_no_button_on_an_english_site() {
+		$id = $this->readable_post(
+			array(
+				'post_title'   => 'O tempo é nosso recurso mais valioso',
+				'post_content' => '<!-- wp:paragraph --><p>O tempo passa depressa e não podemos recuperar as horas que perdemos com coisas sem importância para a nossa vida.</p><!-- /wp:paragraph -->',
+			)
+		);
+		$this->go_to( get_permalink( $id ) );
+		$this->assertSame( '', trim( $this->render() ) );
+
+		\ListenToThisPost\Block::reset_cache();
+		delete_post_meta( $id, '_lttp_readable' );
+		add_filter( 'lttp_post_matches_voice', '__return_true' );
+		try {
+			$this->assertStringContainsString( 'lttp-toggle', $this->render() );
+		} finally {
+			remove_filter( 'lttp_post_matches_voice', '__return_true' );
+		}
+	}
+
+	public function test_button_takes_the_theme_button_class() {
+		$id = $this->readable_post();
+		$this->go_to( get_permalink( $id ) );
+		$this->assertStringContainsString( 'class="lttp-toggle wp-element-button"', $this->render() );
 	}
 }

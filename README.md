@@ -2,7 +2,7 @@
 
 A WordPress plugin that adds a "Listen to this post" button to single posts. The post is spoken in the reader's browser with [sanoTTS](https://github.com/Ampixa/sanoTTS) by Ampixa. There is no speech service, no API key and no account.
 
-This is the first release (0.1.0). It speaks English only, with one bundled voice, `heart-nano` (104,215 parameters). On a site in another language the plugin shows no button.
+This is the first release (0.1.0). It speaks English only, with one bundled voice, `heart-nano` (104,215 parameters). On a site in another language the plugin shows no button, and a post that does not read as English gets none either. Each post has a "Hide the Listen button on this post" checkbox in the editor's sidebar. The button takes the theme's button style.
 
 ## How it works
 

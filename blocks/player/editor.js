@@ -15,7 +15,7 @@ function Edit() {
 		useBlockProps(),
 		createElement(
 			'button',
-			{ type: 'button', className: 'lttp-toggle', disabled: true },
+			{ type: 'button', className: 'lttp-toggle wp-element-button', disabled: true },
 			__( 'Listen to this post', 'listen-to-this-post' )
 		)
 	);

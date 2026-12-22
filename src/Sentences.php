@@ -204,11 +204,30 @@ class Sentences {
 	 * @param string[] $units Collected units, by reference.
 	 */
 	private static function flush( string &$text, array &$units ): void {
-		$clean = trim( preg_replace( '/\s+/u', ' ', $text ) );
+		$clean = self::shorten_urls( trim( preg_replace( '/\s+/u', ' ', $text ) ) );
 		$text  = '';
 		if ( '' !== $clean ) {
 			$units[] = $clean;
 		}
+	}
+
+	/**
+	 * Replace each written-out web address with its host name, so "https://example.com/a/b?c=1"
+	 * is read as "example.com". Punctuation that ends the address stays in the sentence.
+	 *
+	 * @param string $text Normalised text.
+	 */
+	private static function shorten_urls( string $text ): string {
+		return (string) preg_replace_callback(
+			'~\bhttps?://\S+~iu',
+			static function ( array $match ): string {
+				$end  = preg_match( '/[.,;:!?)\]"\'\x{201D}\x{2019}]+$/u', $match[0], $tail ) ? $tail[0] : '';
+				$url  = substr( $match[0], 0, strlen( $match[0] ) - strlen( $end ) );
+				$host = preg_match( '~^https?://(?:www\.)?([^/?#]+)~i', $url, $found ) ? $found[1] : $url;
+				return $host . $end;
+			},
+			$text
+		);
 	}
 
 	/**

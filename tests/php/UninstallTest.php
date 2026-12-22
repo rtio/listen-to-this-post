@@ -12,6 +12,7 @@ class UninstallTest extends WP_UnitTestCase {
 		$posts = self::factory()->post->create_many( 2 );
 		foreach ( $posts as $id ) {
 			update_post_meta( $id, '_lttp_readable', LTTP_VERSION . '|2026-12-22 10:00:00|1' );
+			update_post_meta( $id, '_lttp_hidden', '1' );
 		}
 		$other = self::factory()->post->create();
 		update_post_meta( $other, 'unrelated', 'kept' );
@@ -25,6 +26,7 @@ class UninstallTest extends WP_UnitTestCase {
 		$this->assertSame( '0', $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM $wpdb->options WHERE option_name = %s", 'lttp_auto_insert' ) ) );
 		foreach ( $posts as $id ) {
 			$this->assertSame( '', get_post_meta( $id, '_lttp_readable', true ) );
+			$this->assertSame( '', get_post_meta( $id, '_lttp_hidden', true ) );
 		}
 		$this->assertSame( 'kept', get_post_meta( $other, 'unrelated', true ) );
 	}

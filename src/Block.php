@@ -72,7 +72,7 @@ class Block {
 	}
 
 	/**
-	 * Whether the post has anything for a reader to listen to.
+	 * Whether the post has anything for a reader to listen to, in the language of the site's voice.
 	 *
 	 * The answer is stored in post meta against the plugin version and the post's modified time, so a page view does not
 	 * run the_content a second time. Known limit: the stored answer refreshes when the post is saved,
@@ -108,16 +108,33 @@ class Block {
 	}
 
 	/**
-	 * Read the post's text and say whether any of it is readable, with the recursion guard on.
+	 * Read the post's text and say whether the voice can read it, with the recursion guard on.
 	 *
 	 * @param \WP_Post $post Post.
 	 */
 	private static function compute( \WP_Post $post ): bool {
 		self::$reading = true;
 		try {
-			return array() !== Sentences::for_post( $post );
+			$sentences = Sentences::for_post( $post );
 		} finally {
 			self::$reading = false;
 		}
+		if ( array() === $sentences ) {
+			return false;
+		}
+
+		$voice   = Voices::for_site();
+		$matches = self::EN_VOICE !== $voice || Language::looks_english( $sentences );
+
+		/**
+		 * Filters whether a post's text is in the language of the site's voice.
+		 *
+		 * The answer is stored with the post until the post is saved again.
+		 *
+		 * @param bool        $matches Whether the text reads as the voice's language.
+		 * @param \WP_Post    $post    Post.
+		 * @param string|null $voice   Voice key for the site language.
+		 */
+		return (bool) apply_filters( 'lttp_post_matches_voice', $matches, $post, $voice );
 	}
 }

@@ -10,6 +10,7 @@ defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 $lttp_uninstall_site = static function () {
 	delete_option( 'lttp_auto_insert' );
 	delete_post_meta_by_key( '_lttp_readable' );
+	delete_post_meta_by_key( '_lttp_hidden' );
 };
 
 if ( is_multisite() ) {

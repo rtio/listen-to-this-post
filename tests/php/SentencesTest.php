@@ -143,4 +143,14 @@ class SentencesTest extends WP_UnitTestCase {
 			Sentences::from_html( 'T', '<blockquote><p>Intro.</p><ul><li>One</li><li>Two</li></ul></blockquote>' )
 		);
 	}
+
+	public function test_a_web_address_is_read_as_its_host_name() {
+		$out = Sentences::from_html( 'T', '<p>Get it at https://www.github.com/rtio/corner-ribbon?tab=readme#top – it is free.</p>' );
+		$this->assertSame( array( 'T.', 'Get it at github.com – it is free.' ), $out );
+	}
+
+	public function test_punctuation_after_a_web_address_stays_in_the_sentence() {
+		$out = Sentences::from_html( 'T', '<p>See (http://example.com/a/b). Then “https://example.org”. Done.</p>' );
+		$this->assertSame( array( 'T.', 'See (example.com).', 'Then “example.org”.', 'Done.' ), $out );
+	}
 }
