@@ -28,7 +28,7 @@ Things to know before you install:
 * The first release speaks English only. On a site whose language is not English, the plugin shows no button. Other languages will follow when a voice is fast enough to run in a browser without freezing the page.
 * The button shows on single posts only, not on pages or archives. It does not show on a post with no readable text (for example a post that is only images or code), or on a password-protected post until the reader enters the password.
 * On a block theme, the plugin adds the button above the post content by itself. You can turn that off under Settings, Listen to This Post. The "Listen to this post" block is in the editor's block inserter, so you can also place it by hand, on any theme.
-* The first time a reader presses the button, the browser downloads the speech runtime and the voice. This is the heavy step, measured at about 1.9 MB with gzip. See the FAQ.
+* The first time a reader presses the button, the browser downloads the speech runtime and the voice. This is the heavy step: about 1.8 MB when the server compresses every file, and about 3.7 MB on hosts that do not compress `.data` files. See the FAQ.
 * Speech is made on the browser's main thread. With the bundled voice, the page can pause for roughly 60 ms for each sentence on a recent laptop. Slower devices will pause longer. This was measured on one machine and not on phones.
 * The audio pauses when the reader switches to another tab or the phone locks. The reader presses Resume to go on.
 * The voice reads a long sentence in pieces. A break between pieces can fall in the middle of a phrase.
@@ -84,7 +84,7 @@ Any of these hides it:
 
 = How big is the download for a reader? =
 
-About 1.8 MB the first time, if your server compresses `.wasm`, `.data` and `.js` files with gzip. About 4 MB if it does not. Most of it is the pronunciation data. That covers the speech runtime and the voice together. The reader's browser downloads it only after the reader presses the button, and the browser keeps it for later visits as long as your server sends normal cache headers. These figures come from one measurement in headless Chromium on a laptop.
+About 1.8 MB the first time, if your server compresses `.wasm`, `.data` and `.js` files. About 4 MB if it compresses none of them. Many hosts compress scripts but not `.data` files: on WordPress.com the download measured 3.7 MB. Most of it is the pronunciation data. That covers the speech runtime and the voice together. The reader's browser downloads it only after the reader presses the button, and the browser keeps it for later visits as long as your server sends normal cache headers. These figures come from one measurement in headless Chromium on a laptop.
 
 = Can I place the button myself? =
 
