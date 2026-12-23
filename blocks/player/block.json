@@ -6,7 +6,7 @@
 	"title": "Listen to this post",
 	"category": "widgets",
 	"description": "A button that reads the post aloud in the reader's browser.",
-	"textdomain": "listen-to-this-post",
+	"textdomain": "viva-voz",
 	"usesContext": [ "postId" ],
 	"supports": {
 		"html": false

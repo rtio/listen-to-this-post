@@ -1,4 +1,4 @@
-=== Listen to This Post ===
+=== Viva Voz – Listen to This Post ===
 Contributors: rtiodev
 Tags: text-to-speech, audio, accessibility, block, tts
 Requires at least: 6.7
@@ -12,7 +12,7 @@ Adds a Listen button to posts. The post is spoken in the reader's browser, so no
 
 == Description ==
 
-Listen to This Post adds a "Listen to this post" button to single posts. When a reader presses it, the browser speaks the post. The voice runs on the reader's device. There is no speech service, no API key and no account.
+Viva Voz adds a "Listen to this post" button to single posts. When a reader presses it, the browser speaks the post. The voice runs on the reader's device. There is no speech service, no API key and no account.
 
 How it works:
 
@@ -27,7 +27,7 @@ Things to know before you install:
 
 * The first release speaks English only. On a site whose language is not English, the plugin shows no button. Other languages will follow when a voice is fast enough to run in a browser without freezing the page.
 * The button shows on single posts only, not on pages or archives. It does not show on a post with no readable text (for example a post that is only images or code), or on a password-protected post until the reader enters the password.
-* On a block theme, the plugin adds the button above the post content by itself. You can turn that off under Settings, Listen to This Post. The "Listen to this post" block is in the editor's block inserter, so you can also place it by hand, on any theme.
+* On a block theme, the plugin adds the button above the post content by itself. You can turn that off under Settings, Viva Voz. The "Listen to this post" block is in the editor's block inserter, so you can also place it by hand, on any theme.
 * The first time a reader presses the button, the browser downloads the speech runtime and the voice. This is the heavy step: about 1.8 MB when the server compresses every file, and about 3.7 MB on hosts that do not compress `.data` files. See the FAQ.
 * Speech is made on the browser's main thread. With the bundled voice, the page can pause for roughly 60 ms for each sentence on a recent laptop. Slower devices will pause longer. This was measured on one machine and not on phones.
 * The audio pauses when the reader switches to another tab or the phone locks. The reader presses Resume to go on.
@@ -55,7 +55,7 @@ The JavaScript in `build/player/` is minified. Its unminified source is in the `
 1. Upload the plugin folder to `/wp-content/plugins/`, or install the zip from Plugins, Add New Plugin, Upload Plugin.
 2. Activate the plugin.
 3. Open a published post on a site set to English. On a block theme, the button already shows above the post content.
-4. To change where the button goes or to turn the automatic placement off, open Settings, Listen to This Post.
+4. To change where the button goes or to turn the automatic placement off, open Settings, Viva Voz.
 
 To place the button yourself, add the "Listen to this post" block from the block inserter to a post, a template or a pattern.
 
@@ -79,7 +79,7 @@ Any of these hides it:
 * The post is not written in English.
 * "Hide the Listen button on this post" is ticked in the post editor's sidebar.
 * You turned off automatic placement and have not added the block, or your theme is a classic theme, which does not support automatic placement. Add the "Listen to this post" block to the post by hand.
-* The Listen to This Post settings page shows the voice in use, or says there is no voice for the site language.
+* The Viva Voz settings page shows the voice in use, or says there is no voice for the site language.
 
 = How big is the download for a reader? =
 
@@ -87,7 +87,7 @@ About 1.8 MB the first time, if your server compresses `.wasm`, `.data` and `.js
 
 = Can I place the button myself? =
 
-Yes. Add the "Listen to this post" block from the block inserter, in a post, a template or a pattern. It has no settings, and the editor shows a placeholder button. On the site it reads the post it sits in. You can turn off the automatic placement in Settings, Listen to This Post, so only your own placement shows.
+Yes. Add the "Listen to this post" block from the block inserter, in a post, a template or a pattern. It has no settings, and the editor shows a placeholder button. On the site it reads the post it sits in. You can turn off the automatic placement in Settings, Viva Voz, so only your own placement shows.
 
 = Does it work with a Content Security Policy? =
 

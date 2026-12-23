@@ -18,7 +18,7 @@ class UninstallTest extends WP_UnitTestCase {
 		update_post_meta( $other, 'unrelated', 'kept' );
 
 		if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
-			define( 'WP_UNINSTALL_PLUGIN', 'listen-to-this-post/listen-to-this-post.php' );
+			define( 'WP_UNINSTALL_PLUGIN', 'viva-voz/viva-voz.php' );
 		}
 		include LTTP_PATH . 'uninstall.php';
 
