@@ -110,7 +110,7 @@ class Voices {
 	 * @param string $key Voice key.
 	 */
 	public static function language_label( string $key ): string {
-		return Block::EN_VOICE === $key ? __( 'English', 'viva-voz' ) : '';
+		return Block::EN_VOICE === $key ? __( 'English', 'viva-voz-listen-to-this-post' ) : '';
 	}
 
 	/**

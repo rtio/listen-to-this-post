@@ -42,7 +42,7 @@ class Post_Switch {
 	public static function add_box(): void {
 		add_meta_box(
 			'lttp-post-switch',
-			__( 'Listen to this post', 'viva-voz' ),
+			__( 'Listen to this post', 'viva-voz-listen-to-this-post' ),
 			array( __CLASS__, 'render_box' ),
 			'post',
 			'side',
@@ -61,7 +61,7 @@ class Post_Switch {
 		?>
 		<label for="<?php echo esc_attr( self::FIELD ); ?>">
 			<input type="checkbox" id="<?php echo esc_attr( self::FIELD ); ?>" name="<?php echo esc_attr( self::FIELD ); ?>" value="1" <?php checked( self::is_hidden( $post->ID ) ); ?> />
-			<?php esc_html_e( 'Hide the Listen button on this post', 'viva-voz' ); ?>
+			<?php esc_html_e( 'Hide the Listen button on this post', 'viva-voz-listen-to-this-post' ); ?>
 		</label>
 		<?php
 	}

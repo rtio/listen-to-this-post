@@ -1,5 +1,5 @@
 {
-  "name": "viva-voz",
+  "name": "viva-voz-listen-to-this-post",
   "version": "0.1.0",
   "private": true,
   "description": "Speaks WordPress posts in the reader's browser with sanoTTS.",
