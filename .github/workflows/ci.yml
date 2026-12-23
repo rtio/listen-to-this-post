@@ -84,7 +84,7 @@ jobs:
         run: |
           npx wp-scripts plugin-zip
           mkdir -p dist
-          unzip -q listen-to-this-post.zip -d dist
+          unzip -q viva-voz.zip -d dist
       - uses: wordpress/plugin-check-action@v1
         with:
-          build-dir: dist/listen-to-this-post
+          build-dir: dist/viva-voz

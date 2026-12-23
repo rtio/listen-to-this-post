@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       Listen to This Post
+ * Plugin Name:       Viva Voz – Listen to This Post
  * Description:       Adds a "Listen to this post" button that speaks the post in the reader's browser.
  * Version:           0.1.0
  * Requires at least: 6.7
@@ -9,7 +9,7 @@
  * Author URI:        https://rtio.dev
  * License:           GPL-3.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-3.0.html
- * Text Domain:       listen-to-this-post
+ * Text Domain:       viva-voz
  *
  * @package ListenToThisPost
  */

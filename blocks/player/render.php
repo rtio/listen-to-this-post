@@ -38,7 +38,7 @@ if ( ! \ListenToThisPost\Block::has_readable_text( $lttp_post ) ) {
 ?>
 <?php // The markup names only the post. The player's addresses go to its script by Block::module_data(). ?>
 <div <?php echo get_block_wrapper_attributes( array( 'data-post-id' => (string) $lttp_post_id ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by core. ?>>
-	<button type="button" class="lttp-toggle wp-element-button"><?php esc_html_e( 'Listen to this post', 'listen-to-this-post' ); ?></button>
-	<progress class="lttp-progress" aria-label="<?php esc_attr_e( 'Listening progress', 'listen-to-this-post' ); ?>" value="0" max="1" hidden></progress>
+	<button type="button" class="lttp-toggle wp-element-button"><?php esc_html_e( 'Listen to this post', 'viva-voz' ); ?></button>
+	<progress class="lttp-progress" aria-label="<?php esc_attr_e( 'Listening progress', 'viva-voz' ); ?>" value="0" max="1" hidden></progress>
 	<p class="lttp-status" role="status" hidden></p>
 </div>

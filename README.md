@@ -1,4 +1,4 @@
-# Listen to This Post
+# Viva Voz – Listen to This Post
 
 A WordPress plugin that adds a "Listen to this post" button to single posts. The post is spoken in the reader's browser with [sanoTTS](https://github.com/Ampixa/sanoTTS) by Ampixa. There is no speech service, no API key and no account.
 
@@ -12,7 +12,7 @@ This is the first release (0.1.0). It speaks English only, with one bundled voic
 4. A playback queue speaks one sentence at a time and stays a few sentences ahead of the audio.
 5. Speech runs on the main thread, because the phonemizer needs `document` and cannot run in a Web Worker. The player yields to the event loop between sentences.
 
-On a block theme, the plugin places the button above the post content. Settings, Listen to This Post turns that off. The "Listen to this post" block is in the editor's block inserter, so you can also add it by hand, on any theme.
+On a block theme, the plugin places the button above the post content. Settings, Viva Voz turns that off. The "Listen to this post" block is in the editor's block inserter, so you can also add it by hand, on any theme.
 
 ## Requirements
 

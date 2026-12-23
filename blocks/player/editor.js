@@ -16,7 +16,7 @@ function Edit() {
 		createElement(
 			'button',
 			{ type: 'button', className: 'lttp-toggle wp-element-button', disabled: true },
-			__( 'Listen to this post', 'listen-to-this-post' )
+			__( 'Listen to this post', 'viva-voz' )
 		)
 	);
 }

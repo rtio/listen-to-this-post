@@ -1,11 +1,11 @@
 {
-  "name": "listen-to-this-post",
+  "name": "viva-voz",
   "version": "0.1.0",
   "private": true,
   "description": "Speaks WordPress posts in the reader's browser with sanoTTS.",
   "license": "GPL-3.0-or-later",
   "files": [
-    "listen-to-this-post.php",
+    "viva-voz.php",
     "uninstall.php",
     "readme.txt",
     "LICENSE",
