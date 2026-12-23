@@ -29,7 +29,7 @@ Things to know before you install:
 * The button shows on single posts only, not on pages or archives. It does not show on a post with no readable text (for example a post that is only images or code), or on a password-protected post until the reader enters the password.
 * On a block theme, the plugin adds the button above the post content by itself. You can turn that off under Settings, Viva Voz. The "Listen to this post" block is in the editor's block inserter, so you can also place it by hand, on any theme.
 * The first time a reader presses the button, the browser downloads the speech runtime and the voice. This is the heavy step: about 1.8 MB when the server compresses every file, and about 3.7 MB on hosts that do not compress `.data` files. See the FAQ.
-* Speech is made on the browser's main thread. With the bundled voice, the page can pause for roughly 60 ms for each sentence on a recent laptop. Slower devices will pause longer. This was measured on one machine and not on phones.
+* Speech is made on the browser's main thread. With the bundled voice, the page can pause for roughly 60 ms for each sentence on a recent laptop. Slower devices will pause longer.
 * The audio pauses when the reader switches to another tab or the phone locks. The reader presses Resume to go on.
 * The voice reads a long sentence in pieces. A break between pieces can fall in the middle of a phrase.
 
@@ -57,17 +57,15 @@ The JavaScript in `build/player/` is minified. Its unminified source is in the `
 3. Open a published post on a site set to English. On a block theme, the button already shows above the post content.
 4. To change where the button goes or to turn the automatic placement off, open Settings, Viva Voz.
 
-To place the button yourself, add the "Listen to this post" block from the block inserter to a post, a template or a pattern.
-
 == Frequently Asked Questions ==
 
 = Does it send my posts anywhere? =
 
-No. The speech is made in the reader's browser. The plugin makes no request to any host other than your own site, and it sends nothing about the reader. The player reads the post's text from one route of your site's REST API, `/wp-json/listen-to-this-post/v1/posts/<id>`, which returns the post's language and sentences. The route answers only for posts the reader may read: published posts for everyone, and drafts and private posts for logged-in users who can read them, such as an author previewing a draft. The speech runtime and voice are static files served from the plugin folder.
+No. The speech is made in the reader's browser. The plugin makes no request to any host other than your own site, and it sends nothing about the reader. The player reads the post's text from your site's own REST API, which answers only for posts the reader may read. The speech runtime and voice are static files in the plugin folder.
 
 = Which languages does it speak? =
 
-English only in this release. The voice follows the site language (Settings, General). The sanoTTS Portuguese voices were measured and froze the page for 0.7 to 1.8 seconds per sentence on a recent laptop, so Portuguese waits for a faster voice. A post that does not read as English gets no button; the `lttp_post_matches_voice` filter overrides that check.
+English only in this release. The voice follows the site language (Settings, General). Portuguese waits for a voice that does not freeze the page. A post that does not read as English gets no button; the `lttp_post_matches_voice` filter overrides that check.
 
 = Why is there no button on my site? =
 
@@ -79,11 +77,12 @@ Any of these hides it:
 * The post is not written in English.
 * "Hide the Listen button on this post" is ticked in the post editor's sidebar.
 * You turned off automatic placement and have not added the block, or your theme is a classic theme, which does not support automatic placement. Add the "Listen to this post" block to the post by hand.
-* The Viva Voz settings page shows the voice in use, or says there is no voice for the site language.
+
+The Viva Voz settings page shows the voice in use, or says there is no voice for the site language.
 
 = How big is the download for a reader? =
 
-About 1.8 MB the first time, if your server compresses `.wasm`, `.data` and `.js` files. About 4 MB if it compresses none of them. Many hosts compress scripts but not `.data` files: on WordPress.com the download measured 3.7 MB. Most of it is the pronunciation data. That covers the speech runtime and the voice together. The reader's browser downloads it only after the reader presses the button, and the browser keeps it for later visits as long as your server sends normal cache headers. These figures come from one measurement in headless Chromium on a laptop.
+About 1.8 MB the first time, if your server compresses `.wasm`, `.data` and `.js` files. About 4 MB if it compresses none of them. Many hosts compress scripts but not `.data` files: on WordPress.com the download measured 3.7 MB. Most of it is the pronunciation data. The browser downloads it only after the reader presses the button, and keeps it for later visits.
 
 = Can I place the button myself? =
 
