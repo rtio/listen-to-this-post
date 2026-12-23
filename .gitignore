@@ -7,5 +7,5 @@ vendor
 .vitest/
 .phpunit.result.cache
 artifacts/
-/viva-voz.zip
+/viva-voz-listen-to-this-post.zip
 /dist/

@@ -48,7 +48,7 @@ class Rest_Controller {
 	 */
 	public function permissions_check( \WP_REST_Request $request ) {
 		$post      = get_post( (int) $request['id'] );
-		$not_found = new \WP_Error( 'lttp_not_found', __( 'Post not found.', 'viva-voz' ), array( 'status' => 404 ) );
+		$not_found = new \WP_Error( 'lttp_not_found', __( 'Post not found.', 'viva-voz-listen-to-this-post' ), array( 'status' => 404 ) );
 
 		if ( ! $post || 'attachment' === $post->post_type ) {
 			return $not_found;
@@ -61,7 +61,7 @@ class Rest_Controller {
 			return $not_found;
 		}
 		if ( post_password_required( $post ) ) {
-			return new \WP_Error( 'lttp_password_required', __( 'This post is password protected.', 'viva-voz' ), array( 'status' => 403 ) );
+			return new \WP_Error( 'lttp_password_required', __( 'This post is password protected.', 'viva-voz-listen-to-this-post' ), array( 'status' => 403 ) );
 		}
 		return true;
 	}
@@ -75,7 +75,7 @@ class Rest_Controller {
 	public function get_item( \WP_REST_Request $request ) {
 		$post = get_post( (int) $request['id'] );
 		if ( ! $post ) {
-			return new \WP_Error( 'lttp_not_found', __( 'Post not found.', 'viva-voz' ), array( 'status' => 404 ) );
+			return new \WP_Error( 'lttp_not_found', __( 'Post not found.', 'viva-voz-listen-to-this-post' ), array( 'status' => 404 ) );
 		}
 
 		$response = new \WP_REST_Response(

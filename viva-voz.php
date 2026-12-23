@@ -9,7 +9,7 @@
  * Author URI:        https://rtio.dev
  * License:           GPL-3.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-3.0.html
- * Text Domain:       viva-voz
+ * Text Domain:       viva-voz-listen-to-this-post
  *
  * @package ListenToThisPost
  */
