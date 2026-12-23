@@ -1,5 +1,5 @@
 === Listen to This Post ===
-Contributors: rtio
+Contributors: rtiodev
 Tags: text-to-speech, audio, accessibility, block, tts
 Requires at least: 6.7
 Tested up to: 7.2
@@ -32,7 +32,6 @@ Things to know before you install:
 * Speech is made on the browser's main thread. With the bundled voice, the page can pause for roughly 60 ms for each sentence on a recent laptop. Slower devices will pause longer. This was measured on one machine and not on phones.
 * The audio pauses when the reader switches to another tab or the phone locks. The reader presses Resume to go on.
 * The voice reads a long sentence in pieces. A break between pieces can fall in the middle of a phrase.
-* The bundled runtime file `build/sanotts/index.js` contains default addresses on other hosts (`ampixa.github.io` and `huggingface.co`). The plugin never uses them: it always passes the runtime and voice addresses in its own folder, and the player refuses to start without them.
 
 = Bundled software and licences =
 
