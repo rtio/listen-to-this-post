@@ -218,6 +218,39 @@ test.describe( 'Listen to this post', () => {
 		await context.close();
 	} );
 
+	test( 'a forged player in post content cannot choose where scripts load from', async ( { browser, baseURL, requestUtils } ) => {
+		// WordPress lets an author save this markup. Its addresses must be ignored.
+		const forged =
+			'<div class="wp-block-listen-to-this-post-player" data-endpoint="https://evil.example/s.json" data-asset-base="https://evil.example/" data-voice="x" data-voice-base="https://evil.example/" data-nonce="x">' +
+			'<button type="button" class="lttp-toggle">Forged</button><progress class="lttp-progress" hidden></progress><p class="lttp-status" hidden></p></div>';
+		const post = await requestUtils.createPost( {
+			title: 'Forged player post',
+			content: BODY + '<!-- wp:html -->' + forged + '<!-- /wp:html -->',
+			status: 'publish',
+		} );
+		const { context, page } = await readerPage( browser, baseURL );
+		const foreign = [];
+		await page.route( '**/*', ( route ) => {
+			if ( route.request().url().includes( 'evil.example' ) ) {
+				foreign.push( route.request().url() );
+				return route.abort();
+			}
+			return route.continue();
+		} );
+		await countStarts( page );
+		await page.goto( post.link );
+
+		// The forged player names no post the server gave it, so it plays nothing.
+		await page.locator( '.lttp-toggle', { hasText: 'Forged' } ).click();
+		await expect( page.locator( '.lttp-status' ).last() ).toHaveText( 'Audio is not available in this browser.' );
+
+		// The real player on the same page still plays, from this site.
+		await page.locator( '.lttp-toggle' ).first().click();
+		await expect.poll( () => starts( page ), { timeout: 60_000 } ).toBeGreaterThan( 0 );
+		expect( foreign ).toEqual( [] );
+		await context.close();
+	} );
+
 	test( 'a failing endpoint shows the retry message', async ( { browser, baseURL } ) => {
 		const { context, page } = await readerPage( browser, baseURL );
 		await page.route( '**/listen-to-this-post/v1/posts/**', ( route ) =>
@@ -303,7 +336,6 @@ test.describe( 'Listen to this post', () => {
 		} );
 		await countStarts( page );
 		await page.goto( link );
-		await expect( page.locator( '[data-nonce]' ) ).toHaveCount( 1 );
 		await page.locator( '.lttp-toggle' ).click();
 		await expect.poll( () => starts( page ), { timeout: 60_000 } ).toBeGreaterThan( 0 );
 		expect( requests ).toEqual( [ 'nonce', 'none' ] );
@@ -586,7 +618,7 @@ test.describe( 'Listen to this post', () => {
 			await page.goto( link );
 			await expect( page.locator( 'h1, h2' ).first() ).toBeVisible();
 			await expect( page.locator( '.lttp-toggle' ) ).toHaveCount( 0 );
-			await expect( page.locator( '[data-voice]' ) ).toHaveCount( 0 );
+			await expect( page.locator( '.wp-block-listen-to-this-post-player' ) ).toHaveCount( 0 );
 			await context.close();
 		} );
 	} );

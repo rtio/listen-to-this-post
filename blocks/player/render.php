@@ -36,14 +36,8 @@ if ( ! \ListenToThisPost\Block::has_readable_text( $lttp_post ) ) {
 	return;
 }
 ?>
-<div <?php echo get_block_wrapper_attributes( array( 'data-post-id' => (string) $lttp_post_id ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by core. ?>
-	data-endpoint="<?php echo esc_url( rest_url( 'listen-to-this-post/v1/posts/' . $lttp_post_id ) ); ?>"
-	data-asset-base="<?php echo esc_url( LTTP_URL . 'build/sanotts/' ); ?>"
-	data-voice="<?php echo esc_attr( $lttp_voice ); ?>"
-	data-voice-base="<?php echo esc_url( \ListenToThisPost\Voices::base_url() ); ?>"<?php
-	// Logged-in readers only, so the markup visitors get, and page caches keep, does not change.
-	if ( is_user_logged_in() ) :
-		?> data-nonce="<?php echo esc_attr( wp_create_nonce( 'wp_rest' ) ); ?>"<?php endif; ?>>
+<?php // The markup names only the post. The player's addresses go to its script by Block::module_data(). ?>
+<div <?php echo get_block_wrapper_attributes( array( 'data-post-id' => (string) $lttp_post_id ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by core. ?>>
 	<button type="button" class="lttp-toggle wp-element-button"><?php esc_html_e( 'Listen to this post', 'listen-to-this-post' ); ?></button>
 	<progress class="lttp-progress" aria-label="<?php esc_attr_e( 'Listening progress', 'listen-to-this-post' ); ?>" value="0" max="1" hidden></progress>
 	<p class="lttp-status" role="status" hidden></p>

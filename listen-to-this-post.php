@@ -3,7 +3,7 @@
  * Plugin Name:       Listen to This Post
  * Description:       Adds a "Listen to this post" button that speaks the post in the reader's browser.
  * Version:           0.1.0
- * Requires at least: 6.6
+ * Requires at least: 6.7
  * Requires PHP:      7.4
  * Author:            Rafael Meneses
  * Author URI:        https://rtio.dev

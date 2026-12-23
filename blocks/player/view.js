@@ -17,6 +17,29 @@ const TEXT = {
 	failed: 'Could not load this post. Try again.',
 };
 
+// The addresses of the runtime, the voice and the endpoint come from this JSON, which core prints
+// for the script module. They are never read from the player's markup: post content can hold a
+// forged player, but it cannot hold a script element.
+const CONFIG_ID = 'wp-script-module-data-listen-to-this-post-player-view-script-module';
+
+function readConfig() {
+	const element = document.querySelector( `script[type="application/json"]#${ CONFIG_ID }` );
+	if ( ! element ) {
+		return null;
+	}
+	try {
+		const data = JSON.parse( element.textContent );
+		const filled = [ data.assetBase, data.voiceBase, data.voice, data.restBase ].every(
+			( value ) => typeof value === 'string' && value !== ''
+		);
+		return filled ? data : null;
+	} catch {
+		return null;
+	}
+}
+
+const config = readConfig();
+
 // One AudioContext and one engine per page, shared by every player block.
 let sharedSink = null;
 const engines = new Map();
@@ -63,7 +86,10 @@ function initPlayer( root ) {
 	const button = root.querySelector( '.lttp-toggle' );
 	const progress = root.querySelector( '.lttp-progress' );
 	const status = root.querySelector( '.lttp-status' );
-	const { endpoint, assetBase, voice, voiceBase, nonce } = root.dataset;
+	// The markup gives only the post to read.
+	const postId = /^[0-9]+$/.test( root.dataset.postId || '' ) ? root.dataset.postId : '';
+	const { assetBase, voice, voiceBase, restBase, nonce } = config || {};
+	const endpoint = restBase + postId;
 
 	let queue = null;
 	let setup = null; // { cancelled, engine } while the post and the runtime load.
@@ -161,6 +187,11 @@ function initPlayer( root ) {
 
 		let sink;
 		try {
+			if ( ! config || ! postId ) {
+				const error = new Error( 'The player has no settings from the server.' );
+				error.code = 'engine';
+				throw error;
+			}
 			sink = getSink();
 		} catch ( error ) {
 			setup = null;
