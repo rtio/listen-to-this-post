@@ -84,7 +84,7 @@ jobs:
         run: |
           npx wp-scripts plugin-zip
           mkdir -p dist
-          unzip -q viva-voz-listen-to-this-post.zip -d dist
+          unzip -q rtio-aboio.zip -d dist
       - uses: wordpress/plugin-check-action@v1
         with:
-          build-dir: dist/viva-voz-listen-to-this-post
+          build-dir: dist/rtio-aboio

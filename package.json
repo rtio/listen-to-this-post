@@ -1,11 +1,11 @@
 {
-  "name": "viva-voz-listen-to-this-post",
+  "name": "rtio-aboio",
   "version": "0.1.0",
   "private": true,
   "description": "Speaks WordPress posts in the reader's browser with sanoTTS.",
   "license": "GPL-3.0-or-later",
   "files": [
-    "viva-voz.php",
+    "rtio-aboio.php",
     "uninstall.php",
     "readme.txt",
     "LICENSE",
