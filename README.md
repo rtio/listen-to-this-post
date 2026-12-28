@@ -1,4 +1,4 @@
-# Viva Voz – Listen to This Post
+# Aboio – Listen to This Post
 
 A WordPress plugin that adds a "Listen to this post" button to single posts. The post is spoken in the reader's browser with [sanoTTS](https://github.com/Ampixa/sanoTTS) by Ampixa. There is no speech service, no API key and no account.
 
@@ -16,7 +16,7 @@ The plugin makes no request to any other host.
 
 Requires WordPress 6.7 or later and PHP 7.4 or later.
 
-On a block theme, the button shows above the post content. Settings, Viva Voz turns that off. You can also add the "Listen to this post" block by hand, on any theme. Each post has a "Hide the Listen button on this post" checkbox in the editor's sidebar.
+On a block theme, the button shows above the post content. Settings, Aboio turns that off. You can also add the "Listen to this post" block by hand, on any theme. Each post has a "Hide the Listen button on this post" checkbox in the editor's sidebar.
 
 `readme.txt` has the full description, the FAQ and the list of bundled software.
 

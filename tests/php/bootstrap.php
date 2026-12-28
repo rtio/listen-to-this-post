@@ -23,7 +23,7 @@ require_once $lttp_tests_dir . '/includes/functions.php';
 tests_add_filter(
 	'muplugins_loaded',
 	static function () {
-		require dirname( __DIR__, 2 ) . '/viva-voz.php';
+		require dirname( __DIR__, 2 ) . '/rtio-aboio.php';
 	}
 );
 

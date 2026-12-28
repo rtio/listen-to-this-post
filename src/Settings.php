@@ -41,7 +41,7 @@ class Settings {
 		add_settings_section( 'lttp_main', '', '__return_false', self::PAGE );
 		add_settings_field(
 			self::OPTION,
-			__( 'Add to posts', 'viva-voz-listen-to-this-post' ),
+			__( 'Add to posts', 'rtio-aboio' ),
 			array( __CLASS__, 'render_field' ),
 			self::PAGE,
 			'lttp_main',
@@ -69,8 +69,8 @@ class Settings {
 	 */
 	public static function add_page(): void {
 		add_options_page(
-			__( 'Viva Voz', 'viva-voz-listen-to-this-post' ),
-			__( 'Viva Voz', 'viva-voz-listen-to-this-post' ),
+			__( 'Aboio', 'rtio-aboio' ),
+			__( 'Aboio', 'rtio-aboio' ),
 			'manage_options',
 			self::PAGE,
 			array( __CLASS__, 'render_page' )
@@ -85,9 +85,9 @@ class Settings {
 		<input type="hidden" name="<?php echo esc_attr( self::OPTION ); ?>" value="0" />
 		<label for="<?php echo esc_attr( self::OPTION ); ?>">
 			<input type="checkbox" id="<?php echo esc_attr( self::OPTION ); ?>" name="<?php echo esc_attr( self::OPTION ); ?>" value="1" <?php checked( self::auto_insert_enabled() ); ?> />
-			<?php esc_html_e( 'Show the Listen button above the content of every post', 'viva-voz-listen-to-this-post' ); ?>
+			<?php esc_html_e( 'Show the Listen button above the content of every post', 'rtio-aboio' ); ?>
 		</label>
-		<p class="description"><?php esc_html_e( 'Works with block themes. You can also add the "Listen to this post" block by hand.', 'viva-voz-listen-to-this-post' ); ?></p>
+		<p class="description"><?php esc_html_e( 'Works with block themes. You can also add the "Listen to this post" block by hand.', 'rtio-aboio' ); ?></p>
 		<?php
 	}
 
@@ -98,7 +98,7 @@ class Settings {
 		$voice = Voices::for_site();
 		if ( null === $voice ) {
 			?>
-			<div class="notice notice-warning inline"><p><?php esc_html_e( 'The Listen button is hidden because there is no voice for the site language yet.', 'viva-voz-listen-to-this-post' ); ?></p></div>
+			<div class="notice notice-warning inline"><p><?php esc_html_e( 'The Listen button is hidden because there is no voice for the site language yet.', 'rtio-aboio' ); ?></p></div>
 			<?php
 			return;
 		}
@@ -108,7 +108,7 @@ class Settings {
 			echo esc_html(
 				sprintf(
 					/* translators: 1: voice name, 2: language name. */
-					__( 'Voice: %1$s (%2$s)', 'viva-voz-listen-to-this-post' ),
+					__( 'Voice: %1$s (%2$s)', 'rtio-aboio' ),
 					$voice,
 					Voices::language_label( $voice )
 				)
